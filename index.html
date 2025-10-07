@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LOTO7 — Choice & Buckets</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="tabs">
+    <button class="tab active" data-tab="tab-choice">Your choice</button>
+    <button class="tab" data-tab="tab-input">Data Input</button>
+    <button class="tab" data-tab="tab-lists">Data Lists</button>
+  </nav>
+
+  <!-- TAB 1: Your choice -->
+  <section id="tab-choice" class="tabpane active">
+    <div class="row">
+      <button id="btnChoicePicker" class="pill">Your choice</button>
+      <button id="btnSaveChoice" class="pill accent" disabled>Save Choice to Data</button>
+    </div>
+
+    <h3 class="muted">計算結果</h3>
+    <div class="card mono" id="calcOut"></div>
+
+    <h3 class="muted">生成シーケンス</h3>
+    <div class="card genlist">
+      <div class="genrow"><span class="chip">+ avgAbs</span><pre id="gen_plusAbs"></pre><button class="copy" data-target="gen_plusAbs">⎘</button></div>
+      <div class="genrow"><span class="chip">− avgAbs</span><pre id="gen_minusAbs"></pre><button class="copy" data-target="gen_minusAbs">⎘</button></div>
+      <div class="genrow"><span class="chip">+ avg</span><pre id="gen_plus"></pre><button class="copy" data-target="gen_plus">⎘</button></div>
+      <div class="genrow"><span class="chip">− avg</span><pre id="gen_minus"></pre><button class="copy" data-target="gen_minus">⎘</button></div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h4>Bucket check</h4>
+        <div id="top4Out" class="mono small"></div>
+      </div>
+      <div class="card">
+        <h4>Your Choice vs avg / avgAbs</h4>
+        <div id="badgeChoice" class="badges"></div>
+      </div>
+      <div class="card">
+        <h4>Never Used?</h4>
+        <div id="badgeSeen" class="badges"></div>
+      </div>
+    </div>
+  </section>
+
+<!-- TAB 2: Data Input -->
+ <section id="tab-input" class="tabpane">
+  <h3>Manual Input</h3>
+
+  <div class="grid-2">
+    <div>
+      <label class="muted">Your Choice (Multiple)</label>
+      <div id="choiceRows" class="choice-rows"></div>
+    </div>
+    <div>
+      <label class="muted">Corresponding Result（single 7 numbers）</label>
+      <div id="resultLineWrap" class="choice-rows">
+        <!-- JS will create <div id="resultLine" class="boxline">…7 inputs…</div> here -->
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt8">
+    <button id="btnAddRow" class="pill">+ 行を追加</button>
+    <button id="btnSaveRows" class="pill accent">Save to Data</button>
+  </div>
+
+  <!-- CSV area (unchanged) -->
+  <h3 class="mt16">CSV Upload</h3>
+  <div class="row">
+    <input type="file" id="csvFile" accept=".csv" />
+    <button id="btnImportCsv" class="pill">インポート</button>
+    <button id="btnExportCsv" class="pill">エクスポート</button>
+  </div>
+ </section>
+
+
+
+
+  <!-- TAB 3: Data Lists -->
+  <section id="tab-lists" class="tabpane">
+    <h3>Editable List</h3>
+    <div class="table">
+      <table>
+        <thead>
+          <tr>
+            <th>日時</th><th>Choice</th><th>Result</th><th>avg</th><th>avgAbs</th>
+            <th>バケット(Result)</th><th>Seen</th><th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="histBody"></tbody>
+      </table>
+    </div>
+    <div class="row mt8">
+      <button id="btnLoadDemo" class="pill">デモ追加</button>
+      <button id="btnDeleteAll" class="pill danger">全削除</button>
+    </div>
+  </section>
+
+  <!-- modal: 1..37 picker -->
+  <div id="pickerMask" class="mask hidden"></div>
+  <div id="picker" class="picker hidden" role="dialog" aria-modal="true" aria-label="数字選択">
+    <div class="picker-head">
+      <div>1〜37 を選択（7個・重複不可）</div>
+      <button id="pickerClose">×</button>
+    </div>
+    <div id="pickerGrid" class="picker-grid"></div>
+    <div class="picker-foot row">
+      <div id="pickerSel" class="mono"></div>
+      <button id="pickerClear" class="pill">クリア</button>
+      <button id="pickerOk" class="pill accent" disabled>決定</button>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+:root{
+  --bg:#353636; --panel:#3e3f41; --card:#2f3133; --line:#53565a;
+  --fg:#e9ecf1; --muted:#b6bdc8; --accent:#a78bfa; --ok:#22c55e; --warn:#f59e0b; --danger:#ef4444;
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,Segoe UI,Roboto,Noto Sans JP,Arial,sans-serif}
+
+/* Tabs */
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tab{flex:1;padding:14px;border:none;background:transparent;color:#cfcfe3;cursor:pointer}
+.tab.active{background:var(--panel);color:#d7c6ff}
+.tabpane{display:none;padding:18px}
+.tabpane.active{display:block}
+
+/* Common UI */
+.row{display:flex;gap:10px;align-items:center}
+.mt8{margin-top:8px}.mt16{margin-top:16px}
+.pill{border:1px solid var(--line);background:var(--card);color:var(--fg);padding:10px 14px;border-radius:999px;cursor:pointer}
+.pill.accent{background:var(--accent);border:none;color:#111}
+.pill.danger{background:#4a1e20;border:1px solid #7a2b31;color:#ffd7da}
+.pill:disabled{opacity:.55;cursor:not-allowed}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.mono{font-family:var(--mono)}
+.small{font-size:12px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-2.equal{grid-template-columns:1fr 1fr}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media (max-width:900px){.grid-2,.grid-3{grid-template-columns:1fr}}
+
+/* ===== MOBILE OPTIMIZATION ===== */
+
+/* Make input grids wrap nicely on small screens */
+@media (max-width:700px){
+  .grid-2 {
+    grid-template-columns: 1fr; /* stack vertically */
+  }
+
+  .boxline {
+    grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+    gap: 5px;
+  }
+
+  .boxline input {
+    padding: 10px;
+    font-size: 16px;   /* easier tap target */
+  }
+
+  .pill {
+    padding: 12px 16px;
+    font-size: 15px;
+  }
+
+  .card {
+    padding: 10px;
+  }
+
+  .picker-grid {
+    grid-template-columns: repeat(5, 1fr); /* fewer buttons per row */
+    gap: 6px;
+  }
+
+  .picker-grid button {
+    padding: 10px;
+    font-size: 16px;
+  }
+
+  /* Table: make it scroll horizontally */
+  .table { overflow-x: auto; }
+  table { min-width: 650px; }
+
+  /* Toast bigger for touch */
+  #toast {
+    right: 8px; left: 8px; bottom: 8px;
+    font-size: 15px;
+    text-align: center;
+  }
+}
+
+
+/* Generated list */
+.genlist .genrow{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+.genlist pre{margin:0;white-space:pre-wrap}
+.chip{background:#4b4c50;border:1px solid var(--line);color:#e4e8ff;padding:3px 8px;border-radius:999px;font-size:12px}
+.copy{border:1px solid var(--line);background:#27282b;color:#fff;padding:6px 8px;border-radius:8px;cursor:pointer}
+
+/* Badges */
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge{padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:#2c2f33}
+.badge.ok{background:#16341f;border-color:#1f6b34}
+.badge.warn{background:#47310e;border-color:#8b6a1a}
+
+/* Manual input grids */
+.choice-rows{display:grid;gap:8px}
+.choice-rows.slim{max-width:720px}
+.boxline{display:grid;grid-template-columns: repeat(7, minmax(48px, 1fr)); gap:6px}
+.boxline input{
+  padding:8px;
+  font-size:14px;
+  border:1px solid var(--line);
+  background:#242628;
+  color:#fff;
+  border-radius:10px;
+  text-align:center;
+}
+
+/* Table */
+.table{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{width:100%;border-collapse:collapse}
+th,td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
+tr:hover td{background:#2a2b2d}
+
+/* Modal (picker) */
+.mask{position:fixed;inset:0;background:#0008;z-index:999;pointer-events:auto}
+.picker{
+  position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(660px,92vw);background:var(--panel);border:1px solid var(--line);
+  border-radius:20px;box-shadow:0 10px 40px #000a;z-index:1000
+}
+.picker-head,.picker-foot{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 14px;border-bottom:1px solid var(--line)
+}
+.picker-foot{border-top:1px solid var(--line);border-bottom:none}
+.picker-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;padding:14px}
+.picker-grid button{padding:10px;border-radius:12px;border:1px solid var(--line);background:#242628;color:#fff;cursor:pointer}
+.picker-grid button.on{outline:2px solid var(--accent);background:#3b3d40}
+
+/* Force hidden so it can't block clicks */
+.hidden{display:none !important;pointer-events:none !important;opacity:0}
+.mask.hidden,.picker.hidden{display:none !important;pointer-events:none !important}
+
+/* Toast */
+#toast{position:fixed;right:16px;bottom:16px;background:#1f2631;color:#fff;padding:10px 12px;border-radius:10px;opacity:0;transition:opacity .2s}
+#toast.show{opacity:1}
